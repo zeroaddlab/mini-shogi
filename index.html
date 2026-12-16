@@ -49,7 +49,7 @@ main{padding-top:10px}main>header{display:flex;align-items:baseline;gap:8px 14px
 
 /* Rotate only player-facing messages, not the board or the shared controls. */
 .table-toggle span{display:inline-block;margin-inline-start:4px;padding:1px 5px;border-radius:5px;background:#eeeae0;font-size:.75rem}.table-toggle[aria-pressed="true"]{background:#e5f1ff;border-color:#2862a2;color:#164b82}.table-toggle[aria-pressed="true"] span{background:#164b82;color:white}
-.game[data-table-mode="on"] #top .tray-label,.game[data-table-mode="on"] #top .empty,.game[data-table-mode="on"][data-message-side="top"] #hint{transform:rotate(180deg)}
+.game[data-table-mode="on"][data-message-side="top"] #hint{transform:rotate(180deg)}.game[data-table-mode="on"] #top{transform:rotate(180deg)}.game[data-table-mode="on"] #top .hand-animal.far{transform:none}
 .game[data-table-mode="on"][data-message-side="top"] #turnHelp{transform:translate(-50%,-50%) rotate(180deg)}
 
 /* Explain a blocked try without covering the board or pausing play. */
