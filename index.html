@@ -139,7 +139,13 @@ img[data-art-size="compact"]{scale:.9}
 .game .game-top header h1{white-space:nowrap}
 .game .game-top header button{flex:0 0 auto}
 .first-turn-controls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 8px;margin:4px 0 6px}.board-wrap .start-panel .first-turn-controls p{margin:0}.board-wrap .start-panel .first-turn-controls #swap{min-height:32px;padding:4px 8px;font-size:.78rem}
-</style></head>
+</style><link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ミニしょうぎ">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
 <body><main>
 <div class="layout"><section class="game ready" aria-label="たいきょく">
 <div class="game-top"><header><div class="title-tools"><h1>ミニしょうぎ</h1><button class="action guide-open" id="openGuide" type="button" aria-haspopup="dialog" aria-controls="guideDialog">あそびかた</button></div><button class="action table-toggle" id="tableMode" type="button" aria-pressed="false">むかいあって あそぶ <span id="tableModeState" aria-hidden="true">オフ</span></button></header><div class="tray" id="top"></div></div><div class="board-wrap"><span id="turnAnnounce" class="sr" role="status" aria-atomic="true"></span><div id="turnHelp" class="turn-help" role="status" aria-atomic="true" hidden></div><div class="board" id="board" tabindex="-1" role="group" aria-label="ばんめん。たて4マス、よこ3マス"></div><div id="startPanel" role="group" aria-labelledby="startTitle" aria-describedby="startHelp" class="start-panel b"><strong id="startTitle">じゅんびは いい？</strong><div class="first-turn-controls"><p id="startHelp" aria-live="polite">あさチームが さきに うごかすよ。</p><button class="action" id="swap" type="button">さきにうごく ひとを かえる</button></div><div class="opening-controls"><label for="openingMode">あそびかた</label> <select id="openingMode"><option value="normal">いつもの ならび</option><option value="shuffle">シャッフル</option></select><button type="button" class="action" id="shuffleAgain" hidden>ならべかえる</button><span id="openingNotice" class="sr" role="status"></span></div><div class="actions"><button id="start" class="action primary" type="button">はじめる</button></div></div></div><div class="game-bottom"><div class="tray" id="bottom"></div><div class="status" id="status" hidden role="status" aria-atomic="true"><strong id="turn"></strong></div>
@@ -546,4 +552,13 @@ render();
 })();
 </script>
 <!-- Visual in this file was generated with Microsoft Copilot. -->
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', {scope:'./'}).catch(error => {
+      console.warn('オフライン機能の登録に失敗しました。オンラインでは引き続き遊べます。', error);
+    });
+  });
+}
+</script>
 </body></html>
