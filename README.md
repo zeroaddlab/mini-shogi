@@ -37,7 +37,7 @@
 
 同じ GitHub Pages の Organization（https://<Organization名>.github.io/）で公開している別アプリとは、ブラウザーの保存領域を共有します。名前の衝突を防ぐため、次のルールにしています。
 
-- **Service Worker のキャッシュ**：名前に接頭辞 `minishogi-` を付けています（現在は `minishogi-step2-pwa-v4`）。古いキャッシュの削除は、このアプリのキャッシュ（`minishogi-` または旧名 `mini-shogi-step2-pwa-` で始まるもの）だけに限定しています。キャッシュからの読み出しも、このアプリのキャッシュだけを対象にしています。
+- **Service Worker のキャッシュ**：名前に接頭辞 `minishogi-` を付けています（現在は `minishogi-step2-pwa-v5`）。古いキャッシュの削除は、このアプリのキャッシュ（`minishogi-` または旧名 `mini-shogi-step2-pwa-` で始まるもの）だけに限定しています。キャッシュからの読み出しも、このアプリのキャッシュだけを対象にしています。
 - **localStorage / sessionStorage / IndexedDB**：現在のバージョンでは使っていません。今後使う場合は、キー名に接頭辞 `minishogi:` を付けます（例：`minishogi:settings`）。
 - 更新時は `sw.js` の `CACHE_NAME` のバージョン番号を上げてください。
 
@@ -46,3 +46,21 @@
 - **STEP2 / キャッシュ v2**：Service Worker のキャッシュ名を `mini-shogi-step2-pwa-v1` から `minishogi-step2-pwa-v2` に変更。旧キャッシュは自動で削除。キャッシュの読み出しを、このアプリのキャッシュだけに限定。ゲームの機能・見た目の変更はなし。
 - **STEP2 / キャッシュ v3**：「むかいあって あそぶ」をオンにしたとき、よるチームのもちゴマ欄全体を180度回転し、向かい側から見てオフのときと同じ並び（月マーク・見出し・もちゴマの順に左寄せ）になるよう修正。
 - **STEP2 / キャッシュ v4**：コマのモチーフを海の生き物に変更（ライオン→王冠つきクジラ、ぞう→くらげ、きりん→イルカ、ひよこ→あかちゃんカメ、にわとり→ウミガメ）。アプリアイコンも王冠つきクジラに変更。コマの動き・ルールの変更はなし。
+- **STEP2 / キャッシュ v5**：`manifest.webmanifest` を追加（これまでリポジトリになく、Service Worker の準備が失敗していた）。アイコンを `icons/` フォルダーに移動し、favicon（32px）と Android 用の maskable アイコンを追加。アイコンのクジラを拡大。
+
+### ファイル構成
+
+```
+index.html
+manifest.webmanifest
+sw.js
+README.md
+icons/
+  icon-192.png           … ホーム画面用（Android）
+  icon-512.png           … ホーム画面・起動画面用（Android）
+  icon-maskable-512.png  … Android の丸・角丸の切り抜き用（クジラを小さめに配置）
+  apple-touch-icon.png   … iPhone のホーム画面用（180px）
+  favicon-32.png         … ブラウザーのタブ用
+```
+
+アプリ一覧ページからは `https://<Organization名>.github.io/mini-shogi/icons/icon-192.png` を参照できます。

@@ -2,10 +2,11 @@
 // 同じ Organization（同じオリジン）の別アプリと Cache Storage を共有しているため、
 // このアプリのキャッシュ名には必ず接頭辞「minishogi-」を付ける。
 const CACHE_PREFIX = 'minishogi-';
-const CACHE_NAME = CACHE_PREFIX + 'step2-pwa-v4';
+const CACHE_NAME = CACHE_PREFIX + 'step2-pwa-v5';
 // 旧版（v1）で使っていた、このアプリ自身のキャッシュ名の接頭辞。引き継ぎ時の削除専用。
 const LEGACY_CACHE_PREFIX = 'mini-shogi-step2-pwa-';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+// ここに書いたファイルが1つでも見つからないと、新しい Service Worker の準備が失敗する。ファイルを追加・移動したら必ず更新すること。
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
 
 // 削除してよいのは「このアプリのキャッシュ」だけ。
 // 「minishogi-」または旧版の「mini-shogi-step2-pwa-」で始まり、現在の CACHE_NAME ではないものに限る。
