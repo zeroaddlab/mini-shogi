@@ -487,7 +487,10 @@ window.addEventListener('pointerup',e=>{
   selected=g.previous;render();$('hint').textContent='そこには おけないよ。きいろの マスに はこんでね。';
 });
 window.addEventListener('pointercancel',e=>{if(gesture?.id===e.pointerId)clearGesture(true);});
-game.addEventListener('lostpointercapture',e=>{if(gesture?.id===e.pointerId&&gesture.dragging)clearGesture(true);});
+// タッチ操作では、指が触れた要素（マス）が自動でポインターを捕まえる（暗黙のキャプチャー）。
+// ドラッグ開始時に盤面全体（game）へ捕まえ直すと、マス側で lostpointercapture が起き、game までバブリングしてくる。
+// それをドラッグ中断と誤判定しないよう、game 自身が捕まえていたポインターを失ったときだけ中断する。
+game.addEventListener('lostpointercapture',e=>{if(e.target===game&&gesture?.id===e.pointerId&&gesture.dragging)clearGesture(true);});
 window.addEventListener('blur',()=>clearGesture(true));
 window.addEventListener('click',e=>{
   if(ignorePointerClick&&e.detail>0){ignorePointerClick=false;e.preventDefault();e.stopImmediatePropagation();}

@@ -2,7 +2,7 @@
 // 同じ Organization（同じオリジン）の別アプリと Cache Storage を共有しているため、
 // このアプリのキャッシュ名には必ず接頭辞「minishogi-」を付ける。
 const CACHE_PREFIX = 'minishogi-';
-const CACHE_NAME = CACHE_PREFIX + 'step2-pwa-v5';
+const CACHE_NAME = CACHE_PREFIX + 'step2-pwa-v6';
 // 旧版（v1）で使っていた、このアプリ自身のキャッシュ名の接頭辞。引き継ぎ時の削除専用。
 const LEGACY_CACHE_PREFIX = 'mini-shogi-step2-pwa-';
 // ここに書いたファイルが1つでも見つからないと、新しい Service Worker の準備が失敗する。ファイルを追加・移動したら必ず更新すること。
